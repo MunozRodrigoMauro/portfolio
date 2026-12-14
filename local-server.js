@@ -26,7 +26,7 @@ const mimeTypes = {
 
 const server = http.createServer((req, res) => {
   const rawUrl = (req.url || "/").split("?")[0];
-  const relativePath = rawUrl === "/" ? "index.htm" : decodeURIComponent(rawUrl.replace(/^\/+/, ""));
+  const relativePath = rawUrl === "/" ? "index.html" : decodeURIComponent(rawUrl.replace(/^\/+/, ""));
   const filePath = path.join(baseDir, relativePath);
 
   fs.readFile(filePath, (error, data) => {
@@ -45,5 +45,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(port, host, () => {
-  console.log(`Portfolio available at http://${host}:${port}/index.htm`);
+  console.log(`Portfolio available at http://${host}:${port}/index.html`);
 });
